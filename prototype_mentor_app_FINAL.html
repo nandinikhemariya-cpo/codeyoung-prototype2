@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Codeyoung — Mentor App Prototype (Prevention Flow)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F4F6FA;min-height:100vh;padding:32px 24px}
+h1{font-size:20px;font-weight:600;color:#1A3C6E;text-align:center;margin-bottom:4px}
+.subtitle{font-size:12px;color:#888;text-align:center;margin-bottom:6px}
+.tag{font-size:11px;color:#F5A623;font-weight:600;text-align:center;margin-bottom:24px}
+.wrap{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;max-width:860px;margin:0 auto}
+.left{display:flex;flex-direction:column;align-items:center}
+.flbl{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px}
+.phone{width:300px;border-radius:34px;border:2.5px solid #CBD5E1;background:#E8EDF5;padding:12px;box-shadow:0 8px 32px rgba(0,0,0,0.10)}
+.sw{border-radius:24px;overflow:hidden;background:#F7F8FA;min-height:580px;display:flex;flex-direction:column}
+.scr{display:none;flex-direction:column;flex:1}
+.scr.on{display:flex}
+.sbar{background:#1A3C6E;padding:10px 16px 8px;display:flex;justify-content:space-between}
+.sbar span{color:#fff;font-size:11px;font-weight:500}
+.ah{background:#1A3C6E;padding:12px 16px 14px}
+.ah .logo{color:#fff;font-size:15px;font-weight:600}
+.ah .sub{color:rgba(255,255,255,0.7);font-size:11px;margin-top:2px}
+.body{flex:1;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F7F8FA}
+.card{background:#fff;border-radius:14px;padding:14px;border:0.5px solid #E0E0E0}
+.lbl{font-size:10px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600}
+.bb{background:#E3F2FD;color:#0d47a1}
+.bg{background:#E8F5E9;color:#1b5e20}
+.bo{background:#FFF3E0;color:#7a4f00}
+.btn{width:100%;padding:12px;border-radius:12px;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:opacity 0.15s}
+.btn:hover{opacity:0.88}
+.btn-p{background:#1A3C6E;color:#fff}
+.btn-s{background:#fff;color:#1A3C6E;border:1.5px solid #1A3C6E}
+.btn-d{background:#C62828;color:#fff}
+.btn-g{background:#2E7D32;color:#fff}
+.alert{border-radius:10px;padding:12px}
+.ao{background:#FFF3E0;border-left:3px solid #F5A623}
+.ao .at{color:#E65100;font-size:13px;font-weight:600}
+.ao .ab{color:#7a4f00;font-size:12px;margin-top:4px;line-height:1.5}
+.ag{background:#E8F5E9;border-left:3px solid #2E7D32}
+.ag .at{color:#2E7D32;font-size:13px;font-weight:600}
+.ag .ab{color:#1b5e20;font-size:12px;margin-top:4px;line-height:1.5}
+.srow{display:flex;align-items:center;gap:10px}
+.av{width:38px;height:38px;border-radius:50%;background:#EBF2FF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1A3C6E;flex-shrink:0}
+.sn{font-size:13px;font-weight:600;color:#1A1A1A}
+.st{font-size:11px;color:#888;margin-top:2px}
+.divider{height:0.5px;background:#E0E0E0;margin:8px 0}
+.score-ring{width:68px;height:68px;border-radius:50%;border:4px solid #E8F5E9;background:#F1FBF4;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:0 auto 6px}
+.snum{font-size:20px;font-weight:600;color:#2E7D32}
+.slbl{font-size:9px;color:#2E7D32}
+.rrow{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.rl{font-size:12px;color:#555}
+.rt{font-size:11px;color:#888}
+.chk{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.ck-done{background:#2E7D32;color:#fff}
+.ck-pend{background:#E0E0E0;color:#888}
+.reason-opt{padding:10px 12px;border-radius:10px;border:1.5px solid #E0E0E0;font-size:12px;color:#333;cursor:pointer;background:#fff;display:block;width:100%;text-align:left;margin-bottom:6px}
+.reason-opt.sel{border-color:#1A3C6E;background:#EBF2FF;color:#1A3C6E;font-weight:600}
+.mta{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.nav{display:flex;background:#fff;border-top:0.5px solid #E0E0E0;padding:8px 0 4px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;color:#aaa}
+.ni.on{color:#1A3C6E;font-weight:600}
+.nd{width:16px;height:16px;border-radius:3px;background:currentColor;opacity:0.2}
+.ni.on .nd{opacity:1}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1}
+.dot.on{background:#1A3C6E}
+.right{flex:1;min-width:260px}
+.pt{font-size:15px;font-weight:600;color:#1A3C6E;margin-bottom:4px}
+.ps{font-size:12px;color:#666;margin-bottom:14px;line-height:1.6}
+.fc{background:#fff;border:0.5px solid #E0E0E0;border-radius:12px;padding:12px 14px;cursor:pointer;margin-bottom:10px;transition:border-color 0.15s}
+.fc:hover{border-color:#93AACC}
+.fc.on{border:1.5px solid #1A3C6E}
+.fn{font-size:10px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px}
+.ft{font-size:13px;font-weight:600;color:#1A1A1A}
+.fd{font-size:12px;color:#666;margin-top:3px;line-height:1.5}
+.fi{font-size:15px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<h1>Mentor App — Prevention Flow Prototype</h1>
+<div class="subtitle">Associate Product Manager Assignment  |  Codeyoung</div>
+<div class="tag">Pillar A: Prevention · Reminder Engine + Reliability Score + Emergency Reporting</div>
+
+<div class="wrap">
+  <div class="left">
+    <div class="flbl">Mentor app — live simulation</div>
+    <div class="phone">
+      <div class="sw">
+        <div class="sbar"><span>9:00 AM</span><span>Codeyoung</span><span>4G</span></div>
+        <div class="ah">
+          <div class="logo">Codeyoung Mentor</div>
+          <div class="sub">Hi Rahul, today's schedule</div>
+        </div>
+
+        <div class="scr on" id="m1">
+          <div class="body">
+            <div class="card">
+              <div class="lbl">Today's sessions</div>
+              <div class="srow"><div class="av">AR</div><div><div class="sn">Arjun — Python Basics</div><div class="st">5:00 PM today · 1 hr</div></div><span class="badge bb">Today</span></div>
+              <div class="divider"></div>
+              <div class="srow"><div class="av">MS</div><div><div class="sn">Meera — Math Grade 7</div><div class="st">6:30 PM today · 1 hr</div></div><span class="badge bg">Confirmed</span></div>
+            </div>
+            <div class="card">
+              <div class="lbl">Reliability score</div>
+              <div class="score-ring"><div class="snum">4.7</div><div class="slbl">out of 5</div></div>
+              <div style="text-align:center;font-size:11px;color:#2E7D32;font-weight:600;">Gold Mentor · Priority scheduling active</div>
+            </div>
+            <div class="mta">
+              <div style="font-size:11px;color:#aaa;text-align:center;">&#9654; Simulate: 24-hr reminder arrives</div>
+              <button class="btn btn-p" onclick="go('m2')">Reminder received →</button>
+            </div>
+          </div>
+          <div class="nav">
+            <div class="ni on"><div class="nd"></div>Home</div>
+            <div class="ni"><div class="nd"></div>Schedule</div>
+            <div class="ni"><div class="nd"></div>Score</div>
+            <div class="ni"><div class="nd"></div>Profile</div>
+          </div>
+        </div>
+
+        <div class="scr" id="m2">
+          <div class="body">
+            <div class="alert ao">
+              <div class="at">Session reminder — 24 hrs</div>
+              <div class="ab">You have a session with Arjun tomorrow at 5:00 PM IST. Python Basics — Loops. Please confirm attendance within 18 hours.</div>
+            </div>
+            <div class="card">
+              <div class="lbl">Session details</div>
+              <div class="srow"><div class="av">AR</div><div><div class="sn">Arjun Sharma</div><div class="st">5:00 PM IST · Python · Grade 6</div></div></div>
+              <div class="divider"></div>
+              <div style="font-size:12px;color:#555;line-height:1.6;">Topic: Loops and iteration<br>Last session: Variables and data types</div>
+            </div>
+            <div class="card" style="background:#FFF8E7;">
+              <div style="font-size:12px;color:#7a4f00;line-height:1.6;">Confirm within <b>18 hours</b>. If you cannot attend, report now — <b>no score penalty</b> for advance notice.</div>
+            </div>
+            <div class="mta">
+              <button class="btn btn-g" onclick="go('m3')">Confirm attendance</button>
+              <button class="btn btn-d" onclick="go('m4')">I cannot make it</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scr" id="m3">
+          <div class="body">
+            <div class="alert ag">
+              <div class="at">Attendance confirmed</div>
+              <div class="ab">You are confirmed for Arjun's 5:00 PM session. Next reminder at 3:00 PM (2 hrs before).</div>
+            </div>
+            <div class="card">
+              <div class="lbl">Reminder tracker</div>
+              <div class="rrow"><span class="rl">24 hrs before</span><span class="rt">9:00 AM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">2 hrs before</span><span class="rt">3:00 PM</span><div class="chk ck-pend">—</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">30 mins before</span><span class="rt">4:30 PM</span><div class="chk ck-pend">—</div></div>
+            </div>
+            <div class="card" style="background:#E8F5E9;">
+              <div style="font-size:12px;color:#1b5e20;">Session completed on time = <b>+1.0</b> to your Reliability Score</div>
+            </div>
+            <div class="mta">
+              <div style="font-size:11px;color:#aaa;text-align:center;">&#9654; Fast forward: 2-hr reminder</div>
+              <button class="btn btn-p" onclick="go('m5')">2-hr reminder received →</button>
+              <button class="btn btn-s" onclick="go('m1')">Back to home</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scr" id="m4">
+          <div class="body">
+            <div class="card">
+              <div class="lbl">Reason for unavailability</div>
+              <button class="reason-opt" onclick="pickR(this)">Internet or connectivity issue</button>
+              <button class="reason-opt" onclick="pickR(this)">Personal or family emergency</button>
+              <button class="reason-opt" onclick="pickR(this)">Health issue</button>
+              <button class="reason-opt" onclick="pickR(this)">Scheduling conflict</button>
+              <button class="reason-opt" onclick="pickR(this)">Other</button>
+            </div>
+            <div class="card" style="background:#FFF8E7;">
+              <div style="font-size:12px;color:#7a4f00;line-height:1.6;">No score penalty if reported more than 15 minutes before the session. Your cancellation will be manually reviewed by our team within 24-48 hours.</div>
+            </div>
+            <div class="mta">
+              <button class="btn btn-d" id="sbtn" onclick="go('m4b')" style="opacity:0.4;pointer-events:none;">Submit and notify ops</button>
+              <button class="btn btn-s" onclick="go('m2')">Go back</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scr" id="m4b">
+          <div class="body">
+            <div class="alert ag">
+              <div class="at">Ops team notified</div>
+              <div class="ab">Thank you for the advance notice. Ops will arrange coverage for Arjun's session. Your cancellation will be verified by our team within 24-48 hours — no penalty applied for advance reporting.</div>
+            </div>
+            <div class="card">
+              <div class="lbl">What happens next</div>
+              <div style="font-size:12px;color:#555;line-height:1.9;">&#x2022; Ops assigns a substitute mentor<br>&#x2022; Parent notified proactively<br>&#x2022; Session covered or rescheduled<br>&#x2022; Backend team verifies cancellation within 24-48 hrs<br>&#x2022; Your score stays at 4.7</div>
+            </div>
+            <div class="mta"><button class="btn btn-s" onclick="go('m1')">Back to home</button></div>
+          </div>
+        </div>
+
+        <div class="scr" id="m5">
+          <div class="body">
+            <div class="alert ao">
+              <div class="at">Session reminder — 2 hrs</div>
+              <div class="ab">Arjun's session is at 5:00 PM — 2 hours away. Please confirm you are still attending. Respond within 1 hour.</div>
+            </div>
+            <div class="card">
+              <div class="lbl">Reminder tracker</div>
+              <div class="rrow"><span class="rl">24 hrs before</span><span class="rt">9:00 AM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">2 hrs before</span><span class="rt">3:00 PM — now</span><div class="chk ck-pend">?</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">30 mins before</span><span class="rt">4:30 PM</span><div class="chk ck-pend">—</div></div>
+            </div>
+            <div class="mta">
+              <button class="btn btn-g" onclick="go('m6')">Confirm — still attending</button>
+              <button class="btn btn-d" onclick="go('m4')">I cannot make it</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scr" id="m6">
+          <div class="body">
+            <div class="alert ao">
+              <div class="at">Final reminder — 30 mins</div>
+              <div class="ab">Arjun's session starts at 5:00 PM — 30 minutes away. This is your final confirmation. Respond within 15 minutes.</div>
+            </div>
+            <div class="card">
+              <div class="lbl">Reminder tracker</div>
+              <div class="rrow"><span class="rl">24 hrs before</span><span class="rt">9:00 AM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">2 hrs before</span><span class="rt">3:00 PM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">30 mins before</span><span class="rt">4:30 PM — now</span><div class="chk ck-pend">?</div></div>
+            </div>
+            <div class="card" style="background:#FFEBEE;">
+              <div style="font-size:12px;color:#7f0000;line-height:1.6;">If you do not confirm within <b>15 minutes</b>, recovery flow is automatically triggered and the parent is notified.</div>
+            </div>
+            <div class="mta">
+              <button class="btn btn-g" onclick="go('m7')">Confirm — joining now</button>
+              <button class="btn btn-d" onclick="go('m4')">I cannot make it</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scr" id="m7">
+          <div class="body">
+            <div class="alert ag">
+              <div class="at">All three gates confirmed</div>
+              <div class="ab">You are fully confirmed for Arjun's 5:00 PM session. Join via the session link below.</div>
+            </div>
+            <div class="card">
+              <div class="lbl">Reminder tracker</div>
+              <div class="rrow"><span class="rl">24 hrs before</span><span class="rt">9:00 AM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">2 hrs before</span><span class="rt">3:00 PM</span><div class="chk ck-done">&#10003;</div></div>
+              <div class="divider"></div>
+              <div class="rrow"><span class="rl">30 mins before</span><span class="rt">4:30 PM</span><div class="chk ck-done">&#10003;</div></div>
+            </div>
+            <div class="card" style="background:#E8F5E9;">
+              <div style="font-size:12px;color:#1b5e20;">Session completed on time = <b>+1.0 point</b> to your Reliability Score</div>
+            </div>
+            <div class="mta"><button class="btn btn-p" onclick="go('m1')">Join session</button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="dots">
+      <div class="dot on" id="d1"></div><div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div><div class="dot" id="d4"></div><div class="dot" id="d5"></div><div class="dot" id="d6"></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="pt">Prevention flow — what's happening</div>
+    <div class="ps">The Mentor App is a core product component of the proposed solution. It handles reminders, confirmations, reliability scoring, and emergency reporting — all in one place.</div>
+    <div class="fc on" id="fc1" onclick="go('m1')"><div class="fi">📅</div><div class="fn">Step 0</div><div class="ft">Mentor sees today's sessions</div><div class="fd">Dashboard shows upcoming classes and current Reliability Score.</div></div>
+    <div class="fc" id="fc2" onclick="go('m2')"><div class="fi">🔔</div><div class="fn">Step 1 — 24 hrs before</div><div class="ft">Reminder with 18-hour response window</div><div class="fd">Mentor confirms or reports early. No penalty for advance notice.</div></div>
+    <div class="fc" id="fc3" onclick="go('m3')"><div class="fi">✓</div><div class="fn">Step 2 — confirmed</div><div class="ft">Tracker shows all three checkpoints</div><div class="fd">Score preview shown. Next reminder queued for 2 hrs before.</div></div>
+    <div class="fc" id="fc4" onclick="go('m5')"><div class="fi">⏰</div><div class="fn">Step 3 — 2 hrs before</div><div class="ft">Second gate — 1-hour response window</div><div class="fd">Substitute pool placed on standby if no response within 1 hour.</div></div>
+    <div class="fc" id="fc5" onclick="go('m4')"><div class="fi">✕</div><div class="fn">Alt path — cannot attend</div><div class="ft">Emergency reporting with reason logging</div><div class="fd">Ops notified instantly. Score protected if reported in advance.</div></div>
+  </div>
+</div>
+
+<script>
+var cur='m1';
+var sm={m1:'fc1',m2:'fc2',m3:'fc3',m4:'fc5',m4b:'fc5',m5:'fc4',m6:'fc6',m7:'fc6'};
+var sd={m1:1,m2:2,m3:3,m4:4,m4b:4,m5:4,m6:5,m7:6};
+function go(id){
+  document.getElementById(cur).classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  cur=id;
+  document.querySelectorAll('.fc').forEach(function(e){e.classList.remove('on')});
+  if(sm[id]) document.getElementById(sm[id]).classList.add('on');
+  document.querySelectorAll('.dot').forEach(function(e){e.classList.remove('on')});
+  var n=sd[id]; if(n) document.getElementById('d'+n).classList.add('on');
+}
+function pickR(el){
+  document.querySelectorAll('.reason-opt').forEach(function(e){e.classList.remove('sel')});
+  el.classList.add('sel');
+  var b=document.getElementById('sbtn');
+  b.style.opacity='1'; b.style.pointerEvents='auto';
+}
+</script>
+</body>
+</html>
